@@ -308,11 +308,19 @@ button,
 
 .per-chain li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'chain price'
+    'name name';
   align-items: center;
-  gap: 0.25rem 0.75rem;
+  gap: 0.35rem 0.75rem;
   padding: 0.75rem 1rem;
   border-top: 1px solid var(--line);
+}
+
+.per-chain .chain {
+  grid-area: chain;
+  justify-self: start;
 }
 
 .per-chain li:first-child {
@@ -324,14 +332,15 @@ button,
 }
 
 .per-chain-name {
+  grid-area: name;
   color: var(--muted);
-  font-size: 0.95rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 1rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .per-chain-price {
+  grid-area: price;
   text-align: right;
   white-space: nowrap;
 }
