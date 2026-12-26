@@ -5,7 +5,7 @@ import { coveredGroups } from '../categories.js'
 import { bestPerChain, rankProducts } from '../compare.js'
 import { euro, productName } from '../format.js'
 import { useAsync } from '../hooks.js'
-import { UNIT_LABELS } from '../units.js'
+import { perUnit, UNIT_NAMES } from '../units.js'
 import ChainBadge from './ChainBadge.jsx'
 import ProductCard from './ProductCard.jsx'
 import { Failed, Loading } from './Status.jsx'
@@ -54,23 +54,30 @@ export default function OfficialPrices({ title, group, text, groups = [] }) {
       {group && perChain.length > 1 ? (
         <section aria-labelledby="per-chain">
           <h2 id="per-chain">{title}: най-евтино във всеки магазин</h2>
+          {perChain[0].unit ? (
+            <p className="hint">
+              Подредено по цената за 1 {UNIT_NAMES[perChain[0].unit.unit]}, за да се сравняват различни опаковки.
+            </p>
+          ) : null}
           <ol className="per-chain">
-            {perChain.map(({ product, unit }, index) => (
-              <li key={product.chain} className={index === 0 ? 'first' : undefined}>
-                <ChainBadge chain={product.chain} />
-                <span className="per-chain-name">{productName(product.name)}</span>
-                <span className="per-chain-price">
-                  {unit ? (
-                    <>
-                      <strong>{euro(unit.value)}</strong>
-                      <small> за {unit.unit === 'pc' ? '1 бр.' : `1 ${UNIT_LABELS[unit.unit]}`}</small>
-                    </>
-                  ) : (
+            {perChain.map(({ product, unit }, index) => {
+              const promo = product.minPromoPrice != null && product.minPromoPrice < product.minPrice
+              return (
+                <li key={product.chain} className={index === 0 ? 'first' : undefined}>
+                  <ChainBadge chain={product.chain} />
+                  <span className="per-chain-name">{productName(product.name)}</span>
+                  <span className="per-chain-price">
                     <strong>{euro(product.bestPrice)}</strong>
-                  )}
-                </span>
-              </li>
-            ))}
+                    {promo ? <span className="promo">промоция</span> : null}
+                    {unit ? (
+                      <small>
+                        {euro(unit.value)} {perUnit(unit)}
+                      </small>
+                    ) : null}
+                  </span>
+                </li>
+              )
+            })}
           </ol>
         </section>
       ) : null}

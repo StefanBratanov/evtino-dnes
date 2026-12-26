@@ -74,3 +74,9 @@ export function unitPrice(price, name, groupName) {
 }
 
 export const UNIT_LABELS = { kg: 'кг', l: 'л', pc: 'бр.' }
+
+/** "за 1 кг", "за 1 л" or "за 1 бр." */
+export const perUnit = unit => `за 1 ${UNIT_LABELS[unit.unit]}`
+
+/** "килограм", "литър" or "брой", for "Подредено по цена за ..." */
+export const UNIT_NAMES = { kg: 'килограм', l: 'литър', pc: 'брой' }

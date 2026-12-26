@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { groupQuantity, parseQuantity, unitPrice } from '../src/units.js'
+import { groupQuantity, parseQuantity, perUnit, unitPrice } from '../src/units.js'
 
 describe('parseQuantity', () => {
   test.each([
@@ -50,4 +50,10 @@ test('unitPrice uses a fixed group quantity, then the name', () => {
   expect(unitPrice(1.53, 'Ориз Ризон', 'Бисерен ориз 1 кг')).toEqual({ value: 1.53, unit: 'kg' })
   expect(unitPrice(2, 'Сирене', 'Сирене пакетирано от 200 гр. до 1 кг')).toBeNull()
   expect(unitPrice(null, 'Ориз 1 кг')).toBeNull()
+})
+
+test('perUnit', () => {
+  expect(perUnit({ value: 2, unit: 'kg' })).toBe('за 1 кг')
+  expect(perUnit({ value: 2, unit: 'l' })).toBe('за 1 л')
+  expect(perUnit({ value: 2, unit: 'pc' })).toBe('за 1 бр.')
 })

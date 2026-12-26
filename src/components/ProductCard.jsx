@@ -3,7 +3,7 @@ import { useShopping } from '../App.jsx'
 import { getHistory } from '../api.js'
 import { day, euro, percentOff, productName } from '../format.js'
 import { useAsync } from '../hooks.js'
-import { UNIT_LABELS } from '../units.js'
+import { perUnit } from '../units.js'
 import ChainBadge from './ChainBadge.jsx'
 import { Failed, Loading } from './Status.jsx'
 
@@ -38,7 +38,7 @@ export default function ProductCard({ product, unit, best }) {
           ) : null}
           {unit ? (
             <span className="unit">
-              {euro(unit.value)} за {unit.unit === 'pc' ? '1 бр.' : `1 ${UNIT_LABELS[unit.unit]}`}
+              {euro(unit.value)} {perUnit(unit)}
             </span>
           ) : null}
         </div>
