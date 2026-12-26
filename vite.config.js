@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// GitHub Pages serves the site under /koshnichka/.
+// GitHub Pages serves the site under /evtino-dnes/.
 export default defineConfig({
-  base: '/koshnichka/',
+  base: '/evtino-dnes/',
   plugins: [react()],
 })

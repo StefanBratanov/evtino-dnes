@@ -23,9 +23,9 @@ const TEXT_SIZES = [
 export default function App() {
   const route = useRoute()
   const chains = useAsync(getChains, [])
-  const [chainsOn, setChainsOn] = useStored('koshnichka.chainsOn', DEFAULT_CHAINS)
-  const [list, setList] = useStored('koshnichka.list', [])
-  const [textSize, setTextSize] = useStored('koshnichka.textSize', 0)
+  const [chainsOn, setChainsOn] = useStored('evtino-dnes.chainsOn', DEFAULT_CHAINS)
+  const [list, setList] = useStored('evtino-dnes.list', [])
+  const [textSize, setTextSize] = useStored('evtino-dnes.textSize', 0)
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${(TEXT_SIZES[textSize] ?? TEXT_SIZES[0]).scale * 100}%`
@@ -62,7 +62,7 @@ export default function App() {
       <header className="top">
         <a className="brand" href="#/">
           <img src={`${import.meta.env.BASE_URL}basket.svg`} alt="" width="40" height="40" />
-          <span>Кошничка</span>
+          <span>Евтино днес</span>
         </a>
         <button
           className="text-size"

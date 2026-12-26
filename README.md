@@ -1,10 +1,10 @@
-# Кошничка
+# Евтино днес
 
 Сравнение на цените на всекидневните продукти (сирене, мляко, месо, плодове, зеленчуци, ориз,
 боб, олио, хляб...) в магазините в София. Направено да е лесно за четене на телефон: големи букви,
 големи бутони, без регистрация.
 
-https://stefanbratanov.github.io/koshnichka/
+https://stefanbratanov.github.io/evtino-dnes/
 
 ## Какво може
 
@@ -29,7 +29,7 @@ https://stefanbratanov.github.io/koshnichka/
 
 ```
 npm install
-npm run dev      # http://localhost:5173/koshnichka/
+npm run dev      # http://localhost:5173/evtino-dnes/
 npm test
 npm run build
 ```

@@ -5,7 +5,7 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <h1>Къде е най-евтино днес?</h1>
+        <h1>Къде да пазарувам днес?</h1>
         <p>Сравнете цените на всекидневните продукти във всички големи магазини в София.</p>
         <SearchBox />
       </section>
