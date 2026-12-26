@@ -17,7 +17,7 @@ const STEP = 20
  * covers, best buy first.
  */
 export default function OfficialPrices({ title, group, text, groups = [] }) {
-  const { isShown, chainsOff } = useShopping()
+  const { isShown, chainsOn, someChainsOff } = useShopping()
   const products = useAsync(() => getProducts({ group: group?.id, text }), [group?.id, text])
   const [shown, setShown] = useState(STEP)
 
@@ -28,9 +28,9 @@ export default function OfficialPrices({ title, group, text, groups = [] }) {
       product => isShown(product.chain) && (group || covered.has(product.categoryId)),
     )
     return rankProducts(shown, product => group?.name ?? names[product.categoryId])
-    // isShown changes with chainsOff
+    // isShown changes with chainsOn
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [products.data, chainsOff, group, groups])
+  }, [products.data, chainsOn, group, groups])
   const perChain = useMemo(() => bestPerChain(ranked), [ranked])
 
   if (products.loading) {
@@ -43,8 +43,8 @@ export default function OfficialPrices({ title, group, text, groups = [] }) {
     return (
       <p className="status">
         {text
-          ? `В официалните цени няма „${text}“${chainsOff.length ? ' в избраните магазини' : ''}. Вижте брошурите по-долу.`
-          : `Няма цени${chainsOff.length ? ' в избраните магазини' : ''}.`}
+          ? `В официалните цени няма „${text}“${someChainsOff ? ' в избраните магазини' : ''}. Вижте брошурите по-долу.`
+          : `Няма цени${someChainsOff ? ' в избраните магазини' : ''}.`}
       </p>
     )
   }

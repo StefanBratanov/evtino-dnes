@@ -185,6 +185,6 @@ export function coveredGroups(groups) {
   )
 }
 
-// Chains most people do not do their groceries in: a wholesaler that needs a card and
-// drugstores. They are off until the user turns them on.
-export const CHAINS_OFF_BY_DEFAULT = ['metro', 'dm', 'lilly']
+// The big chains most people do their groceries in. The others are off until the user turns
+// them on in "Моите магазини".
+export const DEFAULT_CHAINS = ['billa', 'lidl', 'fantastico', 'kaufland']

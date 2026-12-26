@@ -9,13 +9,13 @@ const STEP = 6
 
 /** This week's brochure offers of a category, or matching a text. */
 export default function Offers({ title, category, text }) {
-  const { isShown, chainsOff } = useShopping()
+  const { isShown, chainsOn } = useShopping()
   const offers = useAsync(() => getOffers({ category, text }), [category, text])
   const [shown, setShown] = useState(STEP)
   const visible = useMemo(
     () => (offers.data ?? []).filter(offer => isShown(offer.chain)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [offers.data, chainsOff],
+    [offers.data, chainsOn],
   )
 
   return (

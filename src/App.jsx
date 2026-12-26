@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo } from 'react'
 import { getChains } from './api.js'
-import { CHAINS_OFF_BY_DEFAULT } from './categories.js'
+import { DEFAULT_CHAINS } from './categories.js'
 import { day } from './format.js'
 import { go, useAsync, useRoute, useStored } from './hooks.js'
 import CategoryPage from './pages/CategoryPage.jsx'
@@ -23,7 +23,7 @@ const TEXT_SIZES = [
 export default function App() {
   const route = useRoute()
   const chains = useAsync(getChains, [])
-  const [chainsOff, setChainsOff] = useStored('koshnichka.chainsOff', CHAINS_OFF_BY_DEFAULT)
+  const [chainsOn, setChainsOn] = useStored('koshnichka.chainsOn', DEFAULT_CHAINS)
   const [list, setList] = useStored('koshnichka.list', [])
   const [textSize, setTextSize] = useStored('koshnichka.textSize', 0)
 
@@ -36,9 +36,11 @@ export default function App() {
     return {
       chains: chains.data ?? [],
       chainName: (id, fallback) => names[id] ?? fallback ?? id,
-      isShown: id => !chainsOff.includes(id),
-      chainsOff,
-      setChainsOff,
+      isShown: id => chainsOn.includes(id),
+      // Whether some chains are left out, for messages like "в избраните магазини".
+      someChainsOff: (chains.data ?? []).some(chain => !chainsOn.includes(chain.id)),
+      chainsOn,
+      setChainsOn,
       list,
       inList: key => list.some(item => item.key === key),
       toggleInList: item =>
@@ -49,7 +51,7 @@ export default function App() {
         ),
       setList,
     }
-  }, [chains.data, chainsOff, setChainsOff, list, setList])
+  }, [chains.data, chainsOn, setChainsOn, list, setList])
 
   const [page, ...rest] = route.parts
   const nextSize = (textSize + 1) % TEXT_SIZES.length
